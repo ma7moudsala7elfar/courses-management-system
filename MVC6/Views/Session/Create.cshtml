@@ -1,0 +1,17 @@
+﻿@model CreateSessionVM
+
+
+@{
+    ViewData["Title"] = "Create Session";
+}
+
+<div class="container mt-4">
+    <h2>Create New Session</h2>
+
+    <form asp-action="Create" method="post">
+        @Html.Partial("_SessionForm", Model)
+
+        <button type="submit" class="btn btn-success">Save</button>
+        <a asp-action="GetAll" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

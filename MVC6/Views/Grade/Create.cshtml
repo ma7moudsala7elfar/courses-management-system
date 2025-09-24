@@ -1,0 +1,19 @@
+@model MVC6.BLL.ViewModels.GradesVM.CreateGradeVM
+
+@{
+	ViewData["Title"] = "Create Grade";
+}
+
+<h2>Create Grade</h2>
+
+<form asp-action="Create" method="post">
+	<partial name="~/Views/Shared/_GradeForm.cshtml" model="Model" />
+	<button type="submit" class="btn btn-primary">Save</button>
+	<a asp-action="GetAll" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts{
+	<partial name="_ValidationScriptsPartial" />
+}
+
+

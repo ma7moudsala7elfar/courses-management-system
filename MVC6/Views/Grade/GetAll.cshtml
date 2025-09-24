@@ -1,0 +1,74 @@
+@model MVC6.BLL.ViewModels.PagedResultVM<MVC6.BLL.ViewModels.GradesVM.GradeVM>
+
+@{
+	ViewData["Title"] = "Grades";
+}
+
+<h2>Grades</h2>
+
+<form method="get" class="row g-2 mb-3">
+	<div class="col-auto">
+		<select name="sessionId" class="form-select" asp-items="ViewBag.SessionsSelectList">
+			<option value="">All Sessions</option>
+		</select>
+	</div>
+	<div class="col-auto">
+		<select name="traineeId" class="form-select" asp-items="ViewBag.TraineesSelectList">
+			<option value="">All Trainees</option>
+		</select>
+	</div>
+	<div class="col-auto">
+		<button type="submit" class="btn btn-outline-primary">Filter</button>
+		<a asp-action="GetAll" class="btn btn-outline-secondary">Reset</a>
+		<a asp-action="Create" class="btn btn-primary">Create</a>
+	</div>
+</form>
+
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<th>Id</th>
+			<th>Value</th>
+			<th>Session</th>
+			<th>Trainee</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var g in Model.Items)
+		{
+			<tr>
+				<td>@g.Id</td>
+				<td>@g.Value</td>
+				<td>@g.SessionId</td>
+				<td>@g.TraineeId</td>
+				<td>
+					<a asp-action="Update" asp-route-id="@g.Id" class="btn btn-sm btn-warning">Edit</a>
+					<form asp-action="Delete" method="post" class="d-inline">
+						<input type="hidden" name="id" value="@g.Id" />
+						<button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+					</form>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
+
+<nav>
+	<ul class="pagination">
+		<li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+			<a class="page-link" asp-action="GetAll" asp-route-page="@(Model.Page - 1)">Previous</a>
+		</li>
+		@for (var i = 1; i <= Model.TotalPages; i++)
+		{
+			<li class="page-item @(i == Model.Page ? "active" : "")">
+				<a class="page-link" asp-action="GetAll" asp-route-page="@i">@i</a>
+			</li>
+		}
+		<li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+			<a class="page-link" asp-action="GetAll" asp-route-page="@(Model.Page + 1)">Next</a>
+		</li>
+	</ul>
+</nav>
+
+

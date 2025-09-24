@@ -1,0 +1,22 @@
+﻿@model UserDetailsVM
+
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h3>User Details</h3>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Name:</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+
+            <dt class="col-sm-3">Email:</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+
+            <dt class="col-sm-3">Role:</dt>
+            <dd class="col-sm-9">@Model.Role</dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        <a asp-action="GetAll" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+﻿@model UpdateSessionVM
+
+
+@{
+    ViewData["Title"] = "Edit Session";
+}
+
+<div class="container mt-4">
+    <h2>Edit Session</h2>
+
+    <form asp-action="Update" method="post">
+        <input type="hidden" asp-for="Id" />
+        @Html.Partial("_SessionForm", Model)
+
+        <button type="submit" class="btn btn-primary">Update</button>
+        <a asp-action="GetAll" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

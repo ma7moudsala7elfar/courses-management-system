@@ -1,0 +1,82 @@
+﻿@model PagedResultVM<SessionVM>
+
+@{
+    ViewData["Title"] = "Sessions";
+}
+
+<div class="container mt-4">
+    <h2>Sessions</h2>
+
+    <!-- 🔍 Search Form -->
+    <form method="get" asp-action="GetAll" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="searchTitle" class="form-control"
+                   placeholder="Search by Course Title..."
+                   value="@ViewBag.SearchTitle" />
+            <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+    </form>
+
+    <a asp-action="Create" class="btn btn-success mb-3">+ Add New Session</a>
+
+    <!-- 📋 Table -->
+    <table class="table table-bordered table-striped">
+        <thead class="table-light">
+            <tr>
+                <th>Session Id</th>
+                <th>Course Id</th>
+                <th>Course Title</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Items.Any())
+            {
+                foreach (var session in Model.Items)
+                {
+                    <tr>
+                        <td>@session.Id</td>
+                        <td>@session.CourseId</td>
+                        <td>@session.CourseTitle</td>
+                        <td>@session.StartDate.ToShortDateString()</td>
+                        <td>@session.EndDate.ToShortDateString()</td>
+                        <td>
+                            <a asp-action="Update" asp-route-id="@session.Id" class="btn btn-sm btn-warning">Edit</a>
+
+                            <form asp-action="Delete" asp-route-id="@session.Id" method="post" style="display:inline;"
+                                  onsubmit="return confirm('Are you sure you want to delete this session?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No sessions found</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- 📄 Pagination -->
+    <nav>
+        <ul class="pagination">
+            @for (int i = 1; i <= Math.Ceiling((decimal)Model.TotalCount / Model.PageSize); i++)
+            {
+                <li class="page-item @(i == Model.Page ? "active" : "")">
+                    <a class="page-link"
+                       asp-action="GetAll"
+                       asp-route-page="@i"
+                       asp-route-searchTitle="@ViewBag.SearchTitle">
+                        @i
+                    </a>
+                </li>
+            }
+        </ul>
+    </nav>
+</div>

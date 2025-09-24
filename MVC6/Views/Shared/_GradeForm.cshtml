@@ -1,0 +1,21 @@
+@model MVC6.BLL.ViewModels.GradesVM.BaseGradeVM
+
+<div class="mb-3">
+	<label asp-for="Value" class="form-label"></label>
+	<input asp-for="Value" class="form-control" />
+	<span asp-validation-for="Value" class="text-danger"></span>
+</div>
+<div class="mb-3">
+	<label class="form-label">Session</label>
+	<select asp-for="SessionId" class="form-select" asp-items="ViewBag.SessionsSelectList">
+		<option value="">-- Select Session --</option>
+	</select>
+	<span asp-validation-for="SessionId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+	<label class="form-label">Trainee</label>
+	<select asp-for="TraineeId" class="form-select" asp-items="ViewBag.TraineesSelectList">
+		<option value="">-- Select Trainee --</option>
+	</select>
+	<span asp-validation-for="TraineeId" class="text-danger"></span>
+</div>

@@ -1,0 +1,101 @@
+﻿@model PagedResultVM<UserVM>
+
+<h2>Users Management</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">Create New User</a>
+
+<form asp-action="GetAll" method="get" class="row g-3 mb-4">
+    <div class="col-md-6">
+        <input type="text" name="userName" class="form-control" placeholder="Search by name" value="@Context.Request.Query["userName"]" />
+    </div>
+    <div class="col-md-4">
+        <select name="role" class="form-select" asp-items="ViewBag.AllRolesSelectList">
+            <option value="">All Roles</option>
+        </select>
+    </div>
+
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
+
+@if (Model.Items.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.Items)
+            {
+                <tr>
+                    <td>@user.Name</td>
+                    <td>@user.Email</td>
+                    <td>@user.Role</td>
+                    <td>
+                        <a asp-action="GetById" asp-route-id="@user.Id" class="btn btn-info btn-sm">Details</a>
+                        <a asp-action="Update" asp-route-id="@user.Id" class="btn btn-primary btn-sm">Edit</a>
+                        <form asp-action="Delete" method="post" asp-route-id="@user.Id" class="d-inline">
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav>
+            <ul class="pagination justify-content-center">
+
+             
+                <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                    <a class="page-link"
+                       asp-action="GetAll"
+                       asp-route-page="@(Model.Page - 1)"
+                       asp-route-userName="@Context.Request.Query["userName"]"
+                       asp-route-role="@Context.Request.Query["role"]">
+                        Previous
+                    </a>
+                </li>
+
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(Model.Page == i ? "active" : "")">
+                        <a class="page-link"
+                           asp-action="GetAll"
+                           asp-route-page="@i"
+                           asp-route-userName="@Context.Request.Query["userName"]"
+                           asp-route-role="@Context.Request.Query["role"]">
+                            @i
+                        </a>
+                    </li>
+                }
+
+          
+                <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                    <a class="page-link"
+                       asp-action="GetAll"
+                       asp-route-page="@(Model.Page + 1)"
+                       asp-route-userName="@Context.Request.Query["userName"]"
+                       asp-route-role="@Context.Request.Query["role"]">
+                        Next
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+    }
+}
+else
+{
+    <div class="alert alert-info">No users found.</div>
+}
+
